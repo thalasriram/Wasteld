@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Codebeautify.org Text to HTML Converter</title>
+	</head>
+	<body>
+		<p>
+			<!DOCTYPE html>
+			<html lang="en">
+				<head>
+					<meta charset="UTF-8">
+						<meta name="viewport" content="width=device-width, initial-scale=1.0">
+							<title>Global Environmental Remote Sensing & Carbon Analytics Platform</title>
+							<style> 
+        * { box-sizing: border-box; margin: 0; padding: 0; } 
+        body { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #f1f5f9; color: #0f172a; padding: 25px 15px; } 
+        .container { max-width: 1300px; margin: 0 auto; background: #ffffff; padding: 35px; border-radius: 16px; box-shadow: 0 4px 30px rgba(0,0,0,0.02); border: 1px solid #e2e8f0; } 
+         
+        .header { border-bottom: 2px solid #f1f5f9; padding-bottom: 20px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; } 
+        .header-text h1 { font-size: 25px; color: #1e3a8a; font-weight: 800; letter-spacing: -0.5px; } 
+        .header-text p { color: #64748b; font-size: 13px; margin-top: 4px; font-weight: 500; } 
+         
+        .action-btns { display: flex; gap: 10px; } 
+        .btn-ui { padding: 10px 16px; border-radius: 8px; border: none; font-weight: 600; font-size: 13px; cursor: pointer; transition: all 0.2s; } 
+        .export-btn { background-color: #0f172a; color: white; display: none; } 
+        .export-btn:hover { background-color: #334155; } 
+ 
+        /* Upload Component Dropzone */ 
+        .upload-zone { border: 2px dashed #3b82f6; border-radius: 12px; padding: 45px 20px; text-align: center; background: #fafafa; cursor: pointer; transition: all 0.2s ease-in-out; margin-bottom: 30px; } 
+        .upload-zone:hover { border-color: #10b981; background: #f0fdf4; } 
+        .upload-zone p { color: #1e293b; font-weight: 700; font-size: 16px; } 
+        .upload-zone span { font-size: 12px; color: #94a3b8; display: block; margin-top: 6px; } 
+        #imageInput { display: none; } 
+ 
+        /* Master Structural Triple Column Layout Grid */ 
+        .main-layout { display: grid; grid-template-columns: 1fr; gap: 30px; } 
+        @media(min-width: 992px) { .main-layout { grid-template-columns: 360px 1fr; } } 
+ 
+        /* Image Display Box Frame with Overlays & Filter Controls */ 
+        .canvas-container { position: relative; width: 100%; background: #000; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; display: none; } 
+        #imagePreview { width: 100%; height: auto; display: block; transition: filter 0.3s ease; } 
+         
+        /* Multi-Spectral Sensor Simulation Filters classes */ 
+        .filter-normal { filter: none; } 
+        .filter-infrared { filter: saturate(3) hue-rotate(90deg) contrast(1.2); } 
+        .filter-thermal { filter: invert(1) sepia(1) hue-rotate(190deg) saturate(2.5); } 
+ 
+        .spectral-menu { display: flex; background: #f8fafc; padding: 4px; border-radius: 8px; margin-top: 10px; border: 1px solid #e2e8f0; gap: 4px; } 
+        .spectral-btn { flex-grow: 1; font-size: 11px; padding: 6px; border: none; background: transparent; font-weight: 700; color: #64748b; cursor: pointer; border-radius: 6px; } 
+        .spectral-btn.active { background: white; color: #1e3a8a; box-shadow: 0 2px 4px rgba(0,0,0,0.05); } 
+ 
+        .vision-box { position: absolute; border: 2px solid #ef4444; background: rgba(239, 68, 68, 0.15); border-radius: 4px; display: none; color: white; font-weight: bold; font-size: 10px; padding: 2px 4px; text-transform: uppercase; } 
+         
+        /* Environmental Control Simulator Sidebar Panel */ 
+        .panel-box { background: #fff; border: 1px solid #e2e8f0; padding: 20px; border-radius: 12px; margin-top: 20px; } 
+        .panel-box h5 { font-size: 12px; color: #475569; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #f1f5f9; padding-bottom: 4px; } 
+        .treatment-btn { width: 100%; padding: 11px; margin-bottom: 8px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; font-weight: 600; cursor: pointer; transition: all 0.2s; text-align: left; font-size: 12.5px; color: #334155; } 
+        .treatment-btn:hover { background: #eff6ff; border-color: #3b82f6; } 
+        .treatment-btn.selected { background: #dbeafe; border-color: #2563eb; color: #1e40af; } 
+ 
+        /* Dashboard Outputs View Panels */ 
+        .results-panel { background: #ffffff; display: none; flex-direction: column; gap: 25px; } 
+        .timeline-banner { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; padding: 15px; border-radius: 8px; font-weight: 700; text-align: center; font-size: 16px; transition: all 0.3s ease; } 
+         
+        .data-grid { display: grid; grid-template-columns: 1fr; gap: 15px; } 
+        @media(min-width: 576px) { .data-grid { grid-template-columns: 1fr 1fr; } } 
+        .data-card { background: #f8fafc; border: 1px solid #e2e8f0; padding: 14px 16px; border-radius: 8px; } 
+        .data-card span { font-size: 10px; color: #64748b; font-weight: bold; text-transform: uppercase; display: block; margin-bottom: 4px; } 
+        .data-card p { font-size: 14px; font-weight: 600; color: #0f172a; } 
+ 
+        /* Financial Ledger Calculations Elements */ 
+        .ledger-val { font-size: 18px !important; font-weight: 800 !important; color: #166534 !important; margin-top: 2px; } 
+ 
+        /* Satellite Benchmarking Tracking Sliders */ 
+        .benchmark-wrapper { display: flex; flex-direction: column; gap: 10px; margin-top: 5px; } 
+        .benchmark-row { display: flex; align-items: center; justify-content: space-between; font-size: 12px; } 
+        .benchmark-label { color: #475569; width: 110px; font-weight: 600; } 
+        .benchmark-track { flex-grow: 1; background: #e2e8f0; height: 10px; border-radius: 5px; overflow: hidden; margin: 0 12px; position: relative; } 
+        .benchmark-fill { height: 100%; transition: width 1s ease-in-out; width: 0%; } 
+ 
+        /* Interactive Dynamic Forecast Charts Core Design */ 
+        .trend-container { background: #f8fafc; border: 1px solid #e2e8f0; padding: 20px; border-radius: 12px; } 
+        .trend-chart { display: flex; align-items: flex-end; justify-content: space-between; height: 120px; padding: 10px 10px 0 10px; border-bottom: 2px solid #cbd5e1; position: relative; } 
+        .trend-bar { width: 14%; background: #3b82f6; border-radius: 4px 4px 0 0; position: relative; transition: height 0.8s cubic-bezier(0.4, 0, 0.2, 1); height: 0%; } 
+        .trend-bar span { font-size: 9px; color: #ffffff; font-weight: bold; position: absolute; top: 4px; width: 100%; text-align: center; } 
+        .trend-bar.forecast-bar { background: #10b981; } 
+        .trend-axis { display: flex; justify-content: space-between; padding-top: 6px; font-size: 11px; color: #64748b; font-weight: bold; } 
+ 
+        .loading { display: none; text-align: center; color: #3b82f6; font-weight: bold; padding: 45px 0; font-size: 16px; letter-spacing: 0.5px; } 
+    </style>
+						</head>
+						<body>
+							<div class="container">
+								<div class="header">
+									<div class="header-text">
+										<h1>Wasteland Environmental Diagnostics Engine</h1>
+										<p>Advanced Remote Sensing Multispectral Array Platform & Biomass Carbon Offset Matrix Ledger</p>
+									</div>
+									<div class="action-btns">
+										<button class="btn-ui export-btn" id="exportBtn" onclick="exportAnalysisCSV()">💾 Export Telemetry Matrix (.CSV)</button>
+									</div>
+								</div>
+								<div class="upload-zone" onclick="document.getElementById('imageInput').click()">
+									<p>🛰️ Inject Satellite Raster Layer / Landscape Photography Data Model</p>
+									<span>Supports environmental remote sensing extensions (.png, .jpg, .jpeg)</span>
+									<input type="file" id="imageInput" accept="image/*" onchange="executeTelemetryCore(event)">
+									</div>
+									<div class="loading" id="loadingSpinner">⚡ Aligning Spectral Bands, Processing NDVI Equations & Compiling Carbon Credit Projections...</div>
+									<div class="main-layout">
+										<div>
+											<div class="canvas-container" id="canvasBox">
+												<img id="imagePreview" class="filter-normal" src="#" alt="Terrain Frame Target">
+													<div class="vision-box" id="boxAnomalies" style="top: 15%; left: 10%; width: 55%; height: 30%;">Erosion Spline Detect</div>
+													<div class="vision-box" id="boxCrust" style="top: 55%; left: 35%; width: 50%; height: 28%; border-color: #f59e0b; background: rgba(245,158,11,0.15);">Saline Salt Crust Detect</div>
+												</div>
+												<div class="spectral-menu" id="spectralMenu" style="display: none;">
+													<button class="spectral-btn active" id="sNormal" onclick="changeSpectralView('normal', 'sNormal')">RGB Color</button>
+													<button class="spectral-btn" id="sInfra" onclick="changeSpectralView('infrared', 'sInfra')">NDVI Veg</button>
+													<button class="spectral-btn" id="sThermal" onclick="changeSpectralView('thermal', 'sThermal')">Hydric Temp</button>
+												</div>
+												<div class="panel-box" id="treatmentControl" style="display: none;">
+													<h5>Remediation Treatment Vector</h5>
+													<div id="confidenceDisplay" style="background:#f1f5f9; padding:5px 10px; border-radius:6px; font-size:11px; font-weight:700; color:#475569; display:inline-block; margin-bottom:12px;">Sensor Validation: 0.0%</div>
+													<div>
+														<button class="treatment-btn" id="t1" onclick="applyTreatmentMatrix(0.35, 't1', 1200, 2400)">🌱 Phytoremediation Canopy (-35% Time)</button>
+														<button class="treatment-btn" id="t2" onclick="applyTreatmentMatrix(0.50, 't2', 2200, 4100)">🔥 Biochar Deep Carbon Infusion (-50% Time)</button>
+														<button class="treatment-btn" id="t3" onclick="applyTreatmentMatrix(0.20, 't3', 850, 1500)">💧 Micro-Catchment Contouring (-20% Time)</button>
+													</div>
+												</div>
+											</div>
+											<div class="results-panel" id="resultsBlock">
+												<div class="timeline-banner" id="daysCounter"> 
+                    Remaining Ecological Recovery Phase Window: Awaiting Core Injection Model... 
+                </div>
+												<div class="data-grid">
+													<div class="data-card">
+														<span>Terrain Analysis Class</span>
+														<p id="landCondition">Tracking...</p>
+													</div>
+													<div class="data-card">
+														<span>Soil Taxonomy Base Class</span>
+														<p id="soilName">Tracking...</p>
+													</div>
+													<div class="data-card">
+														<span>Hydrological Saturation Deficit</span>
+														<p id="waterCondition">Tracking...</p>
+													</div>
+													<div class="data-card">
+														<span>Micro-Climatological Envelope</span>
+														<p id="climateData">Tracking...</p>
+													</div>
+												</div>
+												<div class="data-grid">
+													<div class="data-card" style="border-left: 4px solid #16a34a;">
+														<span>Est. Reclamation Cost (Per Hectare)</span>
+														<p id="costLedger" class="ledger-val">$0,00 USD</p>
+													</div>
+													<div class="data-card" style="border-left: 4px solid #0284c7;">
+														<span>Est. Carbon Offsets Generated (Per Annum)</span>
+														<p id="carbonLedger" class="ledger-val">$0,00 USD</p>
+													</div>
+												</div>
+												<div class="data-card">
+													<span style="margin-bottom: 12px;">Satellite Telemetry Cross-Reference (vs. Global Arable Baselines)</span>
+													<div class="benchmark-wrapper">
+														<div class="benchmark-row">
+															<div class="benchmark-label">Soil Density Index</div>
+															<div class="benchmark-track">
+																<div id="soilFill" class="benchmark-fill" style="background: #b45309;"></div>
+															</div>
+															<span id="soilTxt" style="font-weight:700; min-width:35px; text-align:right;">0%</span>
+														</div>
+														<div class="benchmark-row">
+															<div class="benchmark-label">Hydrology Moisture</div>
+															<div class="benchmark-track">
+																<div id="waterFill" class="benchmark-fill" style="background: #1d4ed8;"></div>
+															</div>
+															<span id="waterTxt" style="font-weight:700; min-width:35px; text-align:right;">0%</span>
+														</div>
+														<div class="benchmark-row">
+															<div class="benchmark-label">Albedo Reflectivity</div>
+															<div class="benchmark-track">
+																<div id="albedoFill" class="benchmark-fill" style="background: #78350f;"></div>
+															</div>
+															<span id="albedoTxt" style="font-weight:700; min-width:35px; text-align:right;">0%</span>
+														</div>
+													</div>
+												</div>
+												<div class="trend-container">
+													<span style="font-size: 10px; color: #64748b; font-weight: bold; text-transform: uppercase; display: block; margin-bottom: 12px;">Predictive 10-Year Organic Carbon Regeneration Forecast Model (SOM g/kg)</span>
+													<div class="trend-chart">
+														<div class="trend-bar" id="b1">
+															<span>Yr 0</span>
+														</div>
+														<div class="trend-bar" id="b2">
+															<span>Yr 2</span>
+														</div>
+														<div class="trend-bar" id="b3">
+															<span>Yr 4</span>
+														</div>
+														<div class="trend-bar forecast-bar" id="b4">
+															<span>Yr 6*</span>
+														</div>
+														<div class="trend-bar forecast-bar" id="b5">
+															<span>Yr 8*</span>
+														</div>
+														<div class="trend-bar forecast-bar" id="b6">
+															<span>Yr 10*</span>
+														</div>
+													</div>
+													<div class="trend-axis">
+														<span>Current Baseline Condition</span>
+														<span>*Target AI Computational Projections Timeline</span>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<script> 
+        // High fidelity database payload 
+        const satelliteDatabase = [ 
+            { 
+                condition: "Hyper-Arid Desert Salt-Flat Aggression", 
+                soil: "Salorthids (Typic Aridisol Horizon Classification)", 
+                water: "Critical Subsurface Hydrology Depletion (
+										<4% Margin)", 
+                climate: "BWh - Arid Saharan Core (Avg 41.8°C, 
+											<85mm Rain/Yr)", 
+                soilIdx: 22, waterIdx: 7, albedoIdx: 86, timelineDays: 2920, confidence: 96.4, 
+                baseCost: 4800, baseCarbon: 320, 
+                curve: [12, 14, 18, 30, 48, 65] 
+            }, 
+            { 
+                condition: "Heavy Metalliferous Mining Tailings Effluent", 
+                soil: "Spodosols (Anthropogenic Technosol Sulfide Class)", 
+                water: "Saturated Subsurface Impermeability (High Acid Runoff)", 
+                climate: "Cfb - Marine Maritime Corridor (Avg 15.2°C, 980mm Rain/Yr)", 
+                soilIdx: 37, waterIdx: 54, albedoIdx: 31, timelineDays: 1610, confidence: 91.8, 
+                baseCost: 12500, baseCarbon: 780, 
+                curve: [24, 28, 40, 58, 74, 90] 
+            }, 
+            { 
+                condition: "Severely Eroded Deforested Sheet-Wash Hillside", 
+                soil: "Eutrudepts (Leached Tropically Fragile Inceptisol Class)", 
+                water: "High-Velocity Slope Drainage (Severe Nutrient Washout)", 
+                climate: "Am - Tropical Monsoon Canopy (Avg 30.5°C, 2650mm Flux Monsoon)", 
+                soilIdx: 45, waterIdx: 79, albedoIdx: 19, timelineDays: 740, confidence: 95.7, 
+                baseCost: 7200, baseCarbon: 1450, 
+                curve: [35, 46, 62, 80, 95, 100] 
+            } 
+        ]; 
+ 
+        let activeBaseDays = 0; 
+        let cachedCost = 0; 
+        let cachedCarbon = 0; 
+        let activeRecord = null; // State cache mirrors 
+ 
+        function executeTelemetryCore(event) { 
+            const file = event.target.files[0]; 
+            if (!file) return; 
+ 
+            const reader = new FileReader(); 
+            reader.onload = function(e) { 
+                document.getElementById('imagePreview').src = e.target.result; 
+                 
+                // Clear UI structural rendering components configurations state resets 
+                document.getElementById('canvasBox').style.display = 'none'; 
+                document.getElementById('spectralMenu').style.display = 'none'; 
+                document.getElementById('resultsBlock').style.display = 'none'; 
+                document.getElementById('treatmentControl').style.display = 'none'; 
+                document.getElementById('exportBtn').style.display = 'none'; 
+                document.getElementById('boxAnomalies').style.display = 'none'; 
+                document.getElementById('boxCrust').style.display = 'none'; 
+                document.querySelectorAll('.treatment-btn').forEach(b => b.classList.remove('selected')); 
+                changeSpectralView('normal', 'sNormal'); // Reset display mode classes 
+ 
+                document.getElementById('loadingSpinner').style.display = 'block'; 
+ 
+                setTimeout(() => { 
+                    document.getElementById('loadingSpinner').style.display = 'none'; 
+                    document.getElementById('canvasBox').style.display = 'block'; 
+                    document.getElementById('spectralMenu').style.display = 'flex'; 
+                    document.getElementById('resultsBlock').style.display = 'flex'; 
+                    document.getElementById('treatmentControl').style.display = 'block'; 
+                    document.getElementById('exportBtn').style.display = 'block'; 
+ 
+                    // Pick random profile to mock image category reading matching matrix formulas 
+                    activeRecord = satelliteDatabase[Math.floor(Math.random() * satelliteDatabase.length)]; 
+                     
+                    activeBaseDays = activeRecord.timelineDays; 
+                    cachedCost = activeRecord.baseCost; 
+                    cachedCarbon = activeRecord.baseCarbon; 
+ 
+                    // Trigger Computer Vision boundaries box display layer alignments 
+                    if (activeRecord.albedoIdx > 50) document.getElementById('boxCrust').style.display = 'block'; 
+                    if (activeRecord.waterIdx > 60 || activeRecord.soilIdx < 30) document.getElementById('boxAnomalies').style.display = 'block'; 
+ 
+                    // Hydrate Text fields string parameters blocks 
+                    document.getElementById('confidenceDisplay').innerText = `AI Diagnostic Sensor Integrity Match: ${activeRecord.confidence}%`; 
+                    document.getElementById('daysCounter').innerText = `⏳ Estimated Baseline Restoration Phase: ~${activeBaseDays} Days`; 
+                    document.getElementById('landCondition').innerText = activeRecord.condition; 
+                    document.getElementById('soilName').innerText = activeRecord.soil; 
+                    document.getElementById('waterCondition').innerText = activeRecord.water; 
+                    document.getElementById('climateData').innerText = activeRecord.climate; 
+ 
+                    // Hydrate Financial Business Plan variables 
+                    document.getElementById('costLedger').innerText = `$${cachedCost.toLocaleString()} USD`; 
+                    document.getElementById('carbonLedger').innerText = `$${cachedCarbon.toLocaleString()} USD / Hectare / Yr`; 
+ 
+                    // Animate Benchmark Slider Tracks 
+                    document.getElementById('soilFill').style.width = activeRecord.soilIdx + '%'; 
+                    document.getElementById('soilTxt').innerText = activeRecord.soilIdx + '%'; 
+                    document.getElementById('waterFill').style.width = activeRecord.waterIdx + '%'; 
+                    document.getElementById('waterTxt').innerText = activeRecord.waterIdx + '%'; 
+                    document.getElementById('albedoFill').style.width = activeRecord.albedoIdx + '%'; 
+                    document.getElementById('albedoTxt').innerText = activeRecord.albedoIdx + '%'; 
+ 
+                    // Map 10-Year Organic Forecast Columns Data metrics parameters heights 
+                    for (let i = 1; i <= 6; i++) { 
+                        document.getElementById(`b${i}`).style.height = activeRecord.curve[i-1] + '%'; 
+                    } 
+ 
+                }, 1400); 
+            } 
+            reader.readAsDataURL(file); 
+        } 
+ 
+        // Feature 1 Function: Dynamic Multi-Spectral Remote Sensing Filter Channel Selector 
+        function changeSpectralView(mode, btnId) { 
+            const img = document.getElementById('imagePreview'); 
+            img.className = ''; // wipe previous filters configuration 
+             
+            document.querySelectorAll('.spectral-btn').forEach(b => b.classList.remove('active')); 
+            document.getElementById(btnId).classList.add('active'); 
+ 
+            if(mode === 'normal') img.classList.add('filter-normal'); 
+            if(mode === 'infrared') img.classList.add('filter-infrared'); 
+            if(mode === 'thermal') img.classList.add('filter-thermal'); 
+        } 
+ 
+        // Feature 2 Function: Interactive Budget Allocation & Carbon Credit Recalculation Loop Modifiers 
+        function applyTreatmentMatrix(timeReduction, btnId, costAdjustment, carbonBonus) { 
+            if (activeBaseDays === 0 || !activeRecord) return; 
+ 
+            document.querySelectorAll('.treatment-btn').forEach(b => b.classList.remove('selected')); 
+            document.getElementById(btnId).classList.add('selected'); 
+ 
+            // Compute dynamic slider updates values 
+            const optimizedTimeline = Math.round(activeBaseDays * (1 - timeReduction)); 
+            const totalProjectBudget = cachedCost + costAdjustment; 
+            const updatedOffsetYield = cachedCarbon + carbonBonus; 
+ 
+            // Shift data blocks dynamically across DOM nodes components elements text metrics 
+            const banner = document.getElementById('daysCounter'); 
+            banner.innerText = `🚀 Accelerated Timeline: ~${optimizedTimeline} Days to Absolute Ecological Equilibrium!`; 
+            banner.style.background = "#eff6ff"; banner.style.color = "#1d4ed8"; banner.style.borderColor = "#93c5fd"; 
+ 
+            document.getElementById('costLedger').innerText = `$${totalProjectBudget.toLocaleString()} USD`; 
+            document.getElementById('carbonLedger').innerText = `$${updatedOffsetYield.toLocaleString()} USD / Hectare / Yr`; 
+ 
+            // Adjust predictive timeline columns data simulation curves upward to show faster yield recovery 
+            for (let i = 4; i <= 6; i++) { 
+                const acceleratedValue = Math.min(100, activeRecord.curve[i-1] + Math.round(timeReduction * 30)); 
+                document.getElementById(`b${i}`).style.height = acceleratedValue + '%'; 
+            } 
+        } 
+ 
+        // Native Data Compilation .CSV Log File Generation Pipeline Download Module 
+        function exportAnalysisCSV() { 
+            if (!activeRecord) return; 
+             
+            const datasetsRows = [ 
+                ["Remote Sensing Environmental Telemetry System Data Log Spreadsheet Layer", "Value Tracking Mapping Metrics Constants"], 
+                ["Terrain Classification Assessment Profile", activeRecord.condition], 
+                ["Soil Taxonomy Grid Classification Family", activeRecord.soil], 
+                ["Hydrology Aquifer Depletion Saturation Profile", activeRecord.water], 
+                ["Micro Climate Köppen Taxonomy Envelope Code", activeRecord.climate], 
+                ["Computed Baseline Ecological Recovery Days Target", activeRecord.timelineDays], 
+                ["Machine Learning Imagery Classification Confidence Match Score (%)", activeRecord.confidence], 
+                ["Assigned Reclamation Cost Capital Outlay Budget ($/Hectare)", activeRecord.baseCost], 
+                ["Projected Carbon Credit Offset Yield Dividend Potential ($/Hectare/Annum)", activeRecord.baseCarbon], 
+                ["Satellite Channel Albedo Light Reflectivity Index Assessment Score (%)", activeRecord.albedoIdx] 
+            ]; 
+ 
+            let rawCsvDataString = "data:text/csv;charset=utf-8," + datasetsRows.map(columnsArray => columnsArray.map(cellText => `"${cellText}"`).join(",")).join("\n"); 
+             
+            const downLinkContainer = document.createElement("a"); 
+            downLinkContainer.setAttribute("href", encodeURI(rawCsvDataString)); 
+            downLinkContainer.setAttribute("download", `Satellite_Telemetry_Dataset_${activeRecord.condition.replace(/ /g, "_")}.csv`); 
+            document.body.appendChild(downLinkContainer); 
+             
+            downLinkContainer.click(); // Dispatch dynamic asset stream execution 
+            document.body.removeChild(downLinkContainer); // Clean reference 
+        } 
+    
+											</script>
+										</body>
+									</html>
+								</p>
+							</body>
+						</html>
